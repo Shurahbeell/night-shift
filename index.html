@@ -729,8 +729,8 @@ window.USM_CONFIG = {
   PLACEMENT_ITEMS: 12,              // questions in the before / after placement checks
   HUMOUR: 'on',                     // on | low | off: meme moments and joke lines (facts are never joked about)
   AI: {
-    ENABLED: 'auto',                // auto = use AI when the Apps Script proxy has a key; off = rule-based quick checks only
-    TIMEOUT_MS: 8000,               // after this, the fallback is used
+    ENABLED: 'auto',                // auto = use AI when the Apps Script proxy has a Gemini key; off = rule-based quick checks only
+    TIMEOUT_MS: 15000,               // after this, the fallback is used
     MAX_CALLS: 150                  // per attempt, protects the budget
   },
   MIN_TIME_FACTOR: 0.6,             // must spend >= 60% of a district's minutes before it clears
@@ -3195,7 +3195,7 @@ window.MG_EXT = window.MG_EXT || {};
 
 ;
 /* AI agent layer (MASTER_PROMPT A14). The browser never holds an API key: it posts to the Apps Script Web App
-   (action "ai"), which calls Claude. Every feature has a rule-based fallback, and every AI message passes a
+   (action "ai"), which calls Google Gemini. Every feature has a rule-based fallback, and every AI message passes a
    grounding filter before it is shown. AI never decides pass/fail. */
 window.AI = (function () {
   var CFG = window.USM_CONFIG, C = CFG.AI || {};
